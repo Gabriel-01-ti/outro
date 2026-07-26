@@ -1,257 +1,545 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAZIA BEER</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAZIA BEER | Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --gold: #d4af37;
+            --gold-hover: #f3cf55;
+            --whatsapp: #25d366;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-color: #2a2a2a;
+        }
 
-<style>
-body {
-  margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  background: #0f0f0f;
-  color: #fff;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-/* HEADER */
-header {
-  text-align: center;
-  padding: 20px;
-  background: linear-gradient(90deg, #000, #1a1a1a);
-  border-bottom: 2px solid gold;
-}
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            padding-bottom: 120px;
+        }
 
-header img {
-  width: 100px;
-  border-radius: 50%;
-}
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(15,15,15,1) 100%);
+            border-bottom: 2px solid var(--gold);
+            text-align: center;
+            padding: 20px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-header h1 {
-  margin: 10px 0 0;
-  color: gold;
-}
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 2rem;
+            color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
 
-/* CONTAINER */
-.container {
-  padding: 15px;
-}
+        header h1 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-/* CATEGORIAS */
-.categoria {
-  margin-bottom: 30px;
-}
+        /* CONTAINER */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
 
-.categoria h2 {
-  color: gold;
-  border-left: 5px solid gold;
-  padding-left: 10px;
-}
+        /* SEÇÕES DO CARDÁPIO */
+        .category-title {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
 
-/* ITENS */
-.item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #1c1c1c;
-  margin: 8px 0;
-  padding: 12px;
-  border-radius: 10px;
-  transition: 0.2s;
-}
+        .menu-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
 
-.item:hover {
-  background: #2a2a2a;
-}
+        .menu-item:active {
+            transform: scale(0.98);
+        }
 
-.add-btn {
-  background: gold;
-  color: #000;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
+        .menu-item.special {
+            border: 1px solid var(--gold);
+            background: linear-gradient(145deg, #1a1a1a 0%, #252010 100%);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+        }
 
-/* PIX */
-.pix {
-  background: #000;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-  margin-top: 20px;
-}
+        .item-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
 
-.pix img {
-  width: 160px;
-  margin-top: 10px;
-}
+        .item-info .price {
+            color: var(--gold);
+            font-weight: 700;
+            margin-top: 4px;
+        }
 
-.copy-btn {
-  margin-top: 8px;
-  background: #444;
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-}
+        .btn-add {
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
 
-/* CARRINHO */
-.carrinho {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background: #000;
-  padding: 15px;
-  border-top: 2px solid gold;
-}
+        .btn-add:hover {
+            background-color: var(--gold-hover);
+        }
 
-#lista {
-  max-height: 100px;
-  overflow-y: auto;
-  font-size: 14px;
-}
+        /* OPÇÕES DO PEDIDO */
+        .checkout-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 25px;
+            border: 1px solid var(--border-color);
+        }
 
-.total {
-  margin-top: 5px;
-  font-size: 18px;
-  color: gold;
-}
+        .checkout-section h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
 
-textarea {
-  width: 100%;
-  margin-top: 5px;
-  padding: 8px;
-  border-radius: 6px;
-  border: none;
-}
+        .form-group {
+            margin-bottom: 15px;
+        }
 
-.whatsapp {
-  width: 100%;
-  margin-top: 10px;
-  padding: 12px;
-  background: #25d366;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  color: white;
-  cursor: pointer;
-}
-</style>
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0f0f0f;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .pix-box {
+            background: #0f0f0f;
+            border: 1px dashed var(--gold);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .pix-key {
+            font-weight: bold;
+            color: var(--gold);
+            margin: 5px 0;
+            user-select: all;
+        }
+
+        .btn-copy {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        /* BARRA DO CARRINHO (FIXA) */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #141414;
+            border-top: 2px solid var(--gold);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+        }
+
+        .cart-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .btn-send {
+            background-color: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        /* MODAL CARRINHO DETALHADO */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            align-items: flex-end;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-height: 80vh;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            overflow-y: auto;
+            border-top: 2px solid var(--gold);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-qty {
+            background: var(--border-color);
+            color: var(--text-light);
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <img src="1000108246.png">
-  <h1>RAZIA BEER</h1>
-</header>
+    <header>
+        <div class="logo">
+            <i class="fa-solid => fa-beer-mug-empty"></i>
+        </div>
+        <h1>RAZIA BEER</h1>
+    </header>
 
-<div class="container">
+    <div class="container">
+        
+        <div class="category-title">
+            <i class="fa-solid fa-dumpling"></i> Pastéis Salgados
+        </div>
+        <div id="salgados-list"></div>
 
-<!-- SALGADOS -->
-<div class="categoria">
-<h2>🥟 Pastéis Salgados</h2>
+        <div class="category-title">
+            <i class="fa-solid fa-cookie-bite"></i> Pastéis Doces
+        </div>
+        <div id="doces-list"></div>
 
-<div class="item">Frango - R$12 <button class="add-btn" onclick="add('Frango',12)">+</button></div>
-<div class="item">Carne - R$12 <button class="add-btn" onclick="add('Carne',12)">+</button></div>
+        <div class="checkout-section">
+            <h3><i class="fa-solid fa-truck-ramp-box"></i> Detalhes do Pedido</h3>
+            
+            <div class="form-group">
+                <label for="order-type">Tipo de Pedido:</label>
+                <select id="order-type">
+                    <option value="Entrega">Entrega</option>
+                    <option value="Retirada no local">Retirada no local</option>
+                    <option value="Consumir no local">Consumir no local</option>
+                </select>
+            </div>
 
-<div class="item">Carne e queijo - R$15 <button class="add-btn" onclick="add('Carne e queijo',15)">+</button></div>
-<div class="item">Frango com cheddar - R$15 <button class="add-btn" onclick="add('Frango com cheddar',15)">+</button></div>
-<div class="item">Calabresa - R$15 <button class="add-btn" onclick="add('Calabresa',15)">+</button></div>
-<div class="item">Bacon - R$15 <button class="add-btn" onclick="add('Bacon',15)">+</button></div>
-<div class="item">Pizza - R$15 <button class="add-btn" onclick="add('Pizza',15)">+</button></div>
-<div class="item">Presunto e queijo - R$15 <button class="add-btn" onclick="add('Presunto e queijo',15)">+</button></div>
+            <div class="form-group">
+                <label for="payment-method">Forma de Pagamento:</label>
+                <select id="payment-method">
+                    <option value="Pix">Pix (Chave ao lado)</option>
+                </select>
+            </div>
 
-<div class="item">Carne + queijo + bacon - R$18 <button class="add-btn" onclick="add('Carne completa',18)">+</button></div>
+            <div class="pix-box">
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Chave Pix (Telefone):</p>
+                <div class="pix-key" id="pix-key">996698757</div>
+                <button class="btn-copy" onclick="copyPix()"><i class="fa-regular fa-copy"></i> Copiar Chave</button>
+            </div>
 
-<div class="item">🔥 Beer especial - R$20 <button class="add-btn" onclick="add('Beer especial',20)">+</button></div>
-</div>
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="obs">Observações:</label>
+                <textarea id="obs" rows="2" placeholder="Ex: Sem cebola, bem passado, etc."></textarea>
+            </div>
+        </div>
 
-<!-- DOCES -->
-<div class="categoria">
-<h2>🍫 Doces</h2>
+    </div>
 
-<div class="item">Goiabada e queijo - R$15 <button class="add-btn" onclick="add('Goiabada e queijo',15)">+</button></div>
-<div class="item">Chocolate - R$15 <button class="add-btn" onclick="add('Chocolate',15)">+</button></div>
-<div class="item">Ouro Branco - R$15 <button class="add-btn" onclick="add('Ouro Branco',15)">+</button></div>
-</div>
+    <div class="cart-bar">
+        <div class="cart-info" onclick="toggleCartModal()" style="cursor: pointer;">
+            <span class="cart-count" id="cart-count">0 itens selecionados</span>
+            <span class="cart-total" id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="btn-send" onclick="sendToWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> Enviar Pedido
+        </button>
+    </div>
 
-<!-- PIX -->
-<div class="pix">
-  <h3>💰 Pagamento via Pix</h3>
-  <p id="pixKey">996698757</p>
-  <button class="copy-btn" onclick="copiar()">Copiar chave</button>
-  <img src="pix.png">
-</div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Seu Carrinho</h3>
+                <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 1.2rem;" onclick="toggleCartModal()"></i>
+            </div>
+            <div id="cart-items-container">
+                </div>
+        </div>
+    </div>
 
-</div>
+    <script>
+        // DATA DO CARDÁPIO
+        const menuSalgados = [
+            { id: 1, name: "Frango", price: 12 },
+            { id: 2, name: "Carne", price: 12 },
+            { id: 3, name: "Carne e queijo", price: 15 },
+            { id: 4, name: "Frango com cheddar", price: 15 },
+            { id: 5, name: "Calabresa", price: 15 },
+            { id: 6, name: "Bacon", price: 15 },
+            { id: 7, name: "Pizza", price: 15 },
+            { id: 8, name: "Presunto e queijo", price: 15 },
+            { id: 9, name: "Carne + queijo + bacon", price: 18 },
+            { id: 10, name: "🔥 Beer especial", price: 20, special: true }
+        ];
 
-<!-- CARRINHO -->
-<div class="carrinho">
-  <div id="lista"></div>
-  <div class="total">Total: R$ <span id="total">0</span></div>
+        const menuDoces = [
+            { id: 11, name: "Goiabada e queijo", price: 15 },
+            { id: 12, name: "Chocolate", price: 15 },
+            { id: 13, name: "Ouro Branco", price: 15 }
+        ];
 
-  <h3 style="margin-top:10px;">🚚 Tipo de pedido</h3>
+        let cart = {};
 
-<select id="tipo" style="width:100%; padding:8px; border-radius:6px;">
-  <option value="Entrega">Entrega</option>
-  <option value="Retirada">Retirada no local</option>
-  <option value="Local">Consumir no local</option>
-</select>
-  
-  <textarea id="obs" placeholder="Observações..."></textarea>
+        // RENDERIZAR MENU
+        function renderMenu() {
+            const salgadosContainer = document.getElementById('salgados-list');
+            const docesContainer = document.getElementById('doces-list');
 
-  <button class="whatsapp" onclick="enviar()">Enviar Pedido no WhatsApp</button>
-</div>
+            salgadosContainer.innerHTML = menuSalgados.map(item => createItemHTML(item)).join('');
+            docesContainer.innerHTML = menuDoces.map(item => createItemHTML(item)).join('');
+        }
 
-<script>
-let cart = [];
-let total = 0;
+        function createItemHTML(item) {
+            return `
+                <div class="menu-item ${item.special ? 'special' : ''}">
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <div class="price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('${item.name}', ${item.price})">+ Adicionar</button>
+                </div>
+            `;
+        }
 
-function add(nome, preco){
-  cart.push({nome, preco});
-  total += preco;
-  render();
-}
+        // LÓGICA DO CARRINHO
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price, qty: 1 };
+            }
+            updateCartUI();
+        }
 
-function render(){
-  let lista = document.getElementById("lista");
-  lista.innerHTML = "";
+        function changeQty(name, delta) {
+            if (cart[name]) {
+                cart[name].qty += delta;
+                if (cart[name].qty <= 0) {
+                    delete cart[name];
+                }
+            }
+            updateCartUI();
+            renderCartModal();
+        }
 
-  cart.forEach(i => {
-    lista.innerHTML += `<div>${i.nome} - R$${i.preco}</div>`;
-  });
+        function updateCartUI() {
+            let total = 0;
+            let count = 0;
 
-  document.getElementById("total").innerText = total;
-}
+            for (const item in cart) {
+                total += cart[item].price * cart[item].qty;
+                count += cart[item].qty;
+            }
 
-function copiar(){
-  navigator.clipboard.writeText("996698757");
-  alert("Chave Pix copiada!");
-}
+            document.getElementById('cart-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            document.getElementById('cart-count').innerText = `${count} ${count === 1 ? 'item' : 'itens'}`;
+        }
 
-function enviar(){
-  let msg = "Pedido RAZIA BEER 🍺%0A%0A";
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('active');
+            if(modal.classList.contains('active')) {
+                renderCartModal();
+            }
+        }
 
-  cart.forEach(i=>{
-    msg += `- ${i.nome} R$${i.preco}%0A`;
-  });
+        function renderCartModal() {
+            const container = document.getElementById('cart-items-container');
+            if (Object.keys(cart).length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Carrinho vazio</p>';
+                return;
+            }
 
-  msg += `%0ATotal: R$${total}%0A`;
+            let html = '';
+            for (const item in cart) {
+                const subtotal = cart[item].price * cart[item].qty;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <div><strong>${item}</strong></div>
+                            <div style="font-size: 0.85rem; color: var(--gold);">R$ ${subtotal.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="btn-qty" onclick="changeQty('${item}', -1)">-</button>
+                            <span>${cart[item].qty}</span>
+                            <button class="btn-qty" onclick="changeQty('${item}', 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
 
-  let tipo = document.getElementById("tipo").value;
-  msg += `Tipo: ${tipo}%0A`;
+        // COPIAR PIX
+        function copyPix() {
+            const pixKey = document.getElementById('pix-key').innerText;
+            navigator.clipboard.writeText(pixKey);
+            alert("Chave Pix copiada para a área de transferência!");
+        }
 
-  msg += "Pagamento: Pix%0A";
+        // INTEGRAR WHATSAPP
+        function sendToWhatsApp() {
+            if (Object.keys(cart).length === 0) {
+                alert("Selecione pelo menos um item no cardápio antes de enviar!");
+                return;
+            }
 
-  let obs = document.getElementById("obs").value;
-  if(obs) msg += `Obs: ${obs}`;
+            const phone = "55996698757";
+            const orderType = document.getElementById('order-type').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            const obs = document.getElementById('obs').value;
 
-  window.open(`https://wa.me/55996698757?text=${msg}`);
-}
-</script>
+            let message = `*Pedido RAZIA BEER* 🍺\n\n`;
+            message += `*Itens:*\n`;
 
+            let total = 0;
+            for (const item in cart) {
+                const subtotal = cart[item].price * cart[item].qty;
+                total += subtotal;
+                message += `- ${item} x${cart[item].qty} - R$${subtotal.toFixed(2).replace('.', ',')}\n`;
+            }
+
+            message += `\n*Total:* R$${total.toFixed(2).replace('.', ',')}\n`;
+            message += `*Tipo:* ${orderType}\n`;
+            message += `*Pagamento:* ${paymentMethod}\n`;
+            
+            if (obs.trim() !== '') {
+                message += `*Obs:* ${obs.trim()}\n`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+        }
+
+        // INICIALIZAÇÃO
+        renderMenu();
+    </script>
 </body>
-</html>
+                  </html>
+                  
