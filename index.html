@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,197 +7,249 @@
 
 <style>
 body {
-  font-family: Arial, sans-serif;
   margin: 0;
-  background: #111;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
   color: #fff;
 }
 
+/* HEADER */
 header {
-  background: #000;
-  padding: 15px;
   text-align: center;
-  font-size: 24px;
-  font-weight: bold;
+  padding: 20px;
+  background: linear-gradient(90deg, #000, #1a1a1a);
+  border-bottom: 2px solid gold;
+}
+
+header img {
+  width: 100px;
+  border-radius: 50%;
+}
+
+header h1 {
+  margin: 10px 0 0;
   color: gold;
 }
 
-.banner {
-  text-align: center;
-  padding: 20px;
-}
-
-.banner img {
-  width: 90%;
-  max-width: 400px;
-  border-radius: 10px;
-}
-
+/* CONTAINER */
 .container {
   padding: 15px;
 }
 
-h2 {
-  border-bottom: 2px solid gold;
-  padding-bottom: 5px;
-  color: gold;
+/* CATEGORIAS */
+.categoria {
+  margin-bottom: 30px;
 }
 
+.categoria h2 {
+  color: gold;
+  border-left: 5px solid gold;
+  padding-left: 10px;
+}
+
+/* ITENS */
 .item {
   display: flex;
   justify-content: space-between;
-  margin: 10px 0;
-}
-
-button {
-  background: gold;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.cart {
-  background: #222;
-  padding: 15px;
-  margin-top: 20px;
+  align-items: center;
+  background: #1c1c1c;
+  margin: 8px 0;
+  padding: 12px;
   border-radius: 10px;
+  transition: 0.2s;
 }
 
-input, select, textarea {
+.item:hover {
+  background: #2a2a2a;
+}
+
+.add-btn {
+  background: gold;
+  color: #000;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* PIX */
+.pix {
+  background: #000;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pix img {
+  width: 160px;
+  margin-top: 10px;
+}
+
+.copy-btn {
+  margin-top: 8px;
+  background: #444;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* CARRINHO */
+.carrinho {
+  position: fixed;
+  bottom: 0;
   width: 100%;
-  padding: 8px;
+  background: #000;
+  padding: 15px;
+  border-top: 2px solid gold;
+}
+
+#lista {
+  max-height: 100px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.total {
   margin-top: 5px;
+  font-size: 18px;
+  color: gold;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
 }
 
 .whatsapp {
-  position: fixed;
-  bottom: 15px;
-  right: 15px;
-  background: #25D366;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: #25d366;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
   color: white;
-  padding: 15px;
-  border-radius: 50%;
-  font-size: 20px;
-  text-decoration: none;
+  cursor: pointer;
 }
 </style>
 </head>
 
 <body>
 
-<header>🍺 RAZIA BEER</header>
-
-<div class="banner">
-  <!-- Se quiser usar sua imagem, coloque o link aqui -->
-  <img src="1782149345365.png">
-</div>
+<header>
+  <img src="1000108246.png">
+  <h1>RAZIA BEER</h1>
+</header>
 
 <div class="container">
 
+<!-- SALGADOS -->
+<div class="categoria">
 <h2>🥟 Pastéis Salgados</h2>
 
-<div class="item">Frango - R$12 <button onclick="addItem('Pastel Frango',12)">+</button></div>
-<div class="item">Carne - R$12 <button onclick="addItem('Pastel Carne',12)">+</button></div>
+<div class="item">Frango - R$12 <button class="add-btn" onclick="add('Frango',12)">+</button></div>
+<div class="item">Carne - R$12 <button class="add-btn" onclick="add('Carne',12)">+</button></div>
 
-<div class="item">Carne e queijo - R$15 <button onclick="addItem('Carne e queijo',15)">+</button></div>
-<div class="item">Frango com cheddar - R$15 <button onclick="addItem('Frango com cheddar',15)">+</button></div>
-<div class="item">Calabresa - R$15 <button onclick="addItem('Calabresa',15)">+</button></div>
-<div class="item">Bacon - R$15 <button onclick="addItem('Bacon',15)">+</button></div>
-<div class="item">Pizza - R$15 <button onclick="addItem('Pizza',15)">+</button></div>
-<div class="item">Presunto e queijo - R$15 <button onclick="addItem('Presunto e queijo',15)">+</button></div>
+<div class="item">Carne e queijo - R$15 <button class="add-btn" onclick="add('Carne e queijo',15)">+</button></div>
+<div class="item">Frango com cheddar - R$15 <button class="add-btn" onclick="add('Frango com cheddar',15)">+</button></div>
+<div class="item">Calabresa - R$15 <button class="add-btn" onclick="add('Calabresa',15)">+</button></div>
+<div class="item">Bacon - R$15 <button class="add-btn" onclick="add('Bacon',15)">+</button></div>
+<div class="item">Pizza - R$15 <button class="add-btn" onclick="add('Pizza',15)">+</button></div>
+<div class="item">Presunto e queijo - R$15 <button class="add-btn" onclick="add('Presunto e queijo',15)">+</button></div>
 
-<div class="item">Carne + queijo + bacon - R$18 <button onclick="addItem('Carne queijo bacon',18)">+</button></div>
+<div class="item">Carne + queijo + bacon - R$18 <button class="add-btn" onclick="add('Carne completa',18)">+</button></div>
 
-<div class="item">🔥 Beer (Especial) - R$20 <button onclick="addItem('Pastel Beer',20)">+</button></div>
+<div class="item">🔥 Beer especial - R$20 <button class="add-btn" onclick="add('Beer especial',20)">+</button></div>
+</div>
 
+<!-- DOCES -->
+<div class="categoria">
 <h2>🍫 Doces</h2>
 
-<div class="item">Goiabada e queijo - R$15 <button onclick="addItem('Goiabada e queijo',15)">+</button></div>
-<div class="item">Chocolate - R$15 <button onclick="addItem('Chocolate',15)">+</button></div>
-<div class="item">Ouro Branco - R$15 <button onclick="addItem('Ouro Branco',15)">+</button></div>
+<div class="item">Goiabada e queijo - R$15 <button class="add-btn" onclick="add('Goiabada e queijo',15)">+</button></div>
+<div class="item">Chocolate - R$15 <button class="add-btn" onclick="add('Chocolate',15)">+</button></div>
+<div class="item">Ouro Branco - R$15 <button class="add-btn" onclick="add('Ouro Branco',15)">+</button></div>
+</div>
 
-<div class="cart">
-<h2>🛒 Carrinho</h2>
-<ul id="cartList"></ul>
-<p><strong>Total: R$ <span id="total">0</span></strong></p>
+<!-- PIX -->
+<div class="pix">
+  <h3>💰 Pagamento via Pix</h3>
+  <p id="pixKey">996698757</p>
+  <button class="copy-btn" onclick="copiar()">Copiar chave</button>
+  <img src="pix.png">
+</div>
 
-<h3>Pagamento</h3>
-<select id="pagamento">
-  <option>Pix</option>
-  <option>Dinheiro</option>
-  <option>Cartão</option>
+</div>
+
+<!-- CARRINHO -->
+<div class="carrinho">
+  <div id="lista"></div>
+  <div class="total">Total: R$ <span id="total">0</span></div>
+
+  <h3 style="margin-top:10px;">🚚 Tipo de pedido</h3>
+
+<select id="tipo" style="width:100%; padding:8px; border-radius:6px;">
+  <option value="Entrega">Entrega</option>
+  <option value="Retirada">Retirada no local</option>
+  <option value="Local">Consumir no local</option>
 </select>
+  
+  <textarea id="obs" placeholder="Observações..."></textarea>
 
-<div id="trocoDiv" style="display:none;">
-  <label>Troco para quanto?</label>
-  <input type="number" id="troco">
+  <button class="whatsapp" onclick="enviar()">Enviar Pedido no WhatsApp</button>
 </div>
-
-<h3>Observações</h3>
-<textarea id="obs" placeholder="Ex: sem cebola"></textarea>
-
-<button onclick="enviarPedido()">📲 Enviar Pedido</button>
-</div>
-
-</div>
-
-<a class="whatsapp" href="#">💬</a>
 
 <script>
 let cart = [];
 let total = 0;
 
-function addItem(nome, preco) {
+function add(nome, preco){
   cart.push({nome, preco});
   total += preco;
-  atualizar();
+  render();
 }
 
-function atualizar() {
-  let lista = document.getElementById("cartList");
+function render(){
+  let lista = document.getElementById("lista");
   lista.innerHTML = "";
 
-  cart.forEach(item => {
-    let li = document.createElement("li");
-    li.innerText = item.nome + " - R$" + item.preco;
-    lista.appendChild(li);
+  cart.forEach(i => {
+    lista.innerHTML += `<div>${i.nome} - R$${i.preco}</div>`;
   });
 
-  document.getElementById("total").innerText = total.toFixed(2);
+  document.getElementById("total").innerText = total;
 }
 
-document.getElementById("pagamento").addEventListener("change", function() {
-  if(this.value === "Dinheiro") {
-    document.getElementById("trocoDiv").style.display = "block";
-  } else {
-    document.getElementById("trocoDiv").style.display = "none";
-  }
-});
+function copiar(){
+  navigator.clipboard.writeText("996698757");
+  alert("Chave Pix copiada!");
+}
 
-function enviarPedido() {
-  let msg = "Pedido - RAZIA BEER 🍔🍺%0A%0AItens:%0A";
+function enviar(){
+  let msg = "Pedido RAZIA BEER 🍺%0A%0A";
 
-  cart.forEach(item => {
-    msg += "- " + item.nome + " - R$" + item.preco + "%0A";
+  cart.forEach(i=>{
+    msg += `- ${i.nome} R$${i.preco}%0A`;
   });
 
-  msg += "%0ATotal: R$" + total.toFixed(2) + "%0A";
+  msg += `%0ATotal: R$${total}%0A`;
 
-  let pagamento = document.getElementById("pagamento").value;
-  msg += "%0APagamento: " + pagamento;
+  let tipo = document.getElementById("tipo").value;
+  msg += `Tipo: ${tipo}%0A`;
 
-  if(pagamento === "Dinheiro") {
-    let troco = document.getElementById("troco").value;
-    msg += "%0ATroco para: R$" + troco;
-  }
+  msg += "Pagamento: Pix%0A";
 
   let obs = document.getElementById("obs").value;
-  msg += "%0AObservações: " + obs;
+  if(obs) msg += `Obs: ${obs}`;
 
-  let numero = "55996698757";
-
-  window.open(`https://wa.me/${numero}?text=${msg}`);
+  window.open(`https://wa.me/55996698757?text=${msg}`);
 }
 </script>
 
